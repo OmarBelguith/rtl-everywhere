@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTL Everywhere: live demo</title>
+<meta name="description" content="See how AI chats break Arabic, Persian, Urdu and Hebrew text, and how RTL Everywhere fixes it. Flip the switch or paste your own text.">
+<meta property="og:title" content="RTL Everywhere: live demo">
+<meta property="og:description" content="Arabic, Persian, Urdu and Hebrew answers that read right, in every AI chat.">
+<meta property="og:image" content="https://omarbelguith.github.io/rtl-everywhere/preview.png">
+<link rel="icon" href="icon128.png">
+<script>window.__rtlEverywhereManual = true;</script>
+<script src="rtl-core.js"></script>
+<style>
+  :root { --bg:#f7f7f8; --card:#fff; --line:#e3e3e8; --ink:#1f2328; --muted:#6b7280; --accent:#0f766e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Noto Sans Hebrew", sans-serif; text-align:left; }
+  header { background:#0f172a; color:#fff; padding:28px 20px 24px; }
+  header .wrap, main { max-width:820px; margin:0 auto; }
+  header h1 { margin:0 0 6px; font-size:28px; }
+  header p { margin:0; color:#cbd5e1; }
+  header a { color:#5eead4; }
+  .bar { position:sticky; top:0; z-index:5; background:rgba(247,247,248,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .bar .wrap { max-width:820px; margin:0 auto; padding:12px 20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .switch { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .switch button { border:0; background:none; padding:8px 16px; font:inherit; font-size:14px; cursor:pointer; color:var(--muted); }
+  .switch button.on { background:var(--accent); color:#fff; }
+  .bar .hint { color:var(--muted); font-size:14px; }
+  main { padding:8px 20px 60px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:32px 0 8px; }
+  .chat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:8px 18px; }
+  .turn { padding:10px 0; border-bottom:1px solid #f0f0f3; }
+  .turn:last-child { border-bottom:0; }
+  .who { font-size:12px; font-weight:600; color:var(--muted); }
+  .user .body { background:#f1f5f9; border-radius:12px; padding:6px 14px; display:inline-block; max-width:100%; }
+  .body p { margin:6px 0; }
+  pre { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:10px; overflow:auto; font-size:14px; }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.92em; }
+  p code, li code { background:#eef2f7; padding:1px 5px; border-radius:5px; }
+  table { border-collapse:collapse; margin:8px 0; } td, th { border:1px solid var(--line); padding:4px 12px; }
+  .composer { display:flex; gap:8px; margin-top:10px; }
+  .composer textarea { flex:1; min-height:90px; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:12px; resize:vertical; }
+  .btn { border:0; border-radius:10px; padding:10px 16px; font:inherit; background:var(--accent); color:#fff; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .get { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
+  .get li { margin:4px 0; }
+  footer { color:var(--muted); font-size:14px; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>RTL Everywhere</h1>
+  <p>AI chats show Arabic, Persian, Urdu and Hebrew answers as if they were English. Flip the switch to see the difference, then paste your own text. Free and open source on <a href="https://github.com/OmarBelguith/rtl-everywhere">GitHub</a>.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="switch" role="group" aria-label="Fix">
+    <button id="off" type="button">Without the fix</button>
+    <button id="on" type="button" class="on">With RTL Everywhere</button>
+  </div>
+  <span class="hint" id="hint">This is what the extension does on ChatGPT, Claude, Gemini and 12 more chats.</span>
+</div></div>
+
+<main>
+  <h2>A Tunisian question, an Arabic answer</h2>
+  <div class="chat">
+    <div class="turn user"><div class="who">You</div><div class="body"><p>نحب نتعلم React، منين نبدا؟ عندي برشا وقت العشية بعد الخدمة.</p></div></div>
+    <div class="turn"><div class="who">Assistant</div><div class="body">
+      <p>React هي مكتبة جافاسكريبت لبناء واجهات المستخدم، وهي من أكثر المكتبات طلبًا في سوق العمل.</p>
+      <p>اقتراحي لخطة من ثلاث خطوات:</p>
+      <ol>
+        <li>ثبّت Node.js من الموقع الرسمي.</li>
+        <li>أنشئ مشروعًا جديدًا بالأمر <code>npm create vite@latest</code> واختر React.</li>
+        <li>شغّل المشروع بالأمر <code>npm run dev</code> وافتح الرابط في المتصفح.</li>
+      </ol>
+      <p>هذا أول مكوّن تكتبه:</p>
+      <pre><code>function Hello({ name }) {
+  return &lt;h1&gt;أهلا {name}&lt;/h1&gt;;
+}</code></pre>
+      <p>خصص ساعة كل يوم بعد العمل، وبعد أسبوعين ستكون قادرًا على بناء تطبيق صغير كامل.</p>
+    </div></div>
+  </div>
+
+  <h2>Persian, with numbers and a table</h2>
+  <div class="chat">
+    <div class="turn user"><div class="who">You</div><div class="body"><p>قیمت مدل‌ها رو با هم مقایسه کن.</p></div></div>
+    <div class="turn"><div class="who">Assistant</div><div class="body">
+      <p>در جدول زیر قیمت هر ۱ میلیون توکن ورودی آمده است:</p>
+      <table>
+        <tr><th>مدل</th><th>قیمت</th></tr>
+        <tr><td>مدل کوچک</td><td>۰٫۲۵ دلار</td></tr>
+        <tr><td>مدل بزرگ</td><td>۳ دلار</td></tr>
+      </table>
+      <p>اگر حجم درخواست‌ها بالاست، مدل کوچک حدود ۹۰٪ ارزان‌تر است.</p>
+    </div></div>
+  </div>
+
+  <h2>Hebrew, streaming in live</h2>
+  <div class="chat">
+    <div class="turn user"><div class="who">You</div><div class="body"><p>איך מריצים את הבדיקות בפרויקט?</p></div></div>
+    <div class="turn"><div class="who">Assistant</div><div class="body" id="stream"></div></div>
+  </div>
+  <div class="row"><button class="btn ghost" id="replay" type="button">Replay the answer</button></div>
+
+  <h2>Try your own text</h2>
+  <div class="chat">
+    <div class="turn"><div class="who">Assistant</div><div class="body" id="mine"><p>Paste an answer below and press Show. Blank lines start new paragraphs, and lines starting with "- " become a list.</p></div></div>
+  </div>
+  <div class="composer"><textarea id="input" placeholder="اكتب أو الصق نصًا هنا..."></textarea></div>
+  <div class="row"><button class="btn" id="show" type="button">Show</button></div>
+
+  <h2>Get it</h2>
+  <div class="get"><ul>
+    <li><b>Browser</b> (ChatGPT, Claude, Gemini, Mistral, DeepSeek, Perplexity, Grok, Copilot and more): download the zip from <a href="https://github.com/OmarBelguith/rtl-everywhere/releases/latest">the latest release</a>, open <code>chrome://extensions</code>, turn on Developer mode and click Load unpacked.</li>
+    <li><b>Claude Code and Codex in VS Code or Cursor</b>: run <code>npx github:OmarBelguith/rtl-everywhere</code>, then "Developer: Reload Window".</li>
+    <li>Still broken somewhere? <a href="https://github.com/OmarBelguith/rtl-everywhere/issues/new">Open an issue</a> with a screenshot.</li>
+  </ul></div>
+</main>
+<footer>MIT licensed. Nothing you paste here leaves your browser.</footer>
+
+<script>
+  const R = window.__rtlEverywhere;
+  let fixed = true;
+  const hint = document.getElementById("hint");
+  function setFix(v) {
+    fixed = v;
+    document.getElementById("on").classList.toggle("on", v);
+    document.getElementById("off").classList.toggle("on", !v);
+    if (v) R.start(); else R.stop();
+    hint.textContent = v ? "This is what the extension does on ChatGPT, Claude, Gemini and 12 more chats."
+                         : "This is how most AI chats show it today.";
+  }
+  document.getElementById("on").onclick = () => setFix(true);
+  document.getElementById("off").onclick = () => setFix(false);
+
+  const answer = [
+    "כדי להריץ את הבדיקות צריך קודם להתקין את התלויות עם npm install.",
+    "אחר כך מריצים npm test, והתוצאה תופיע בטרמינל תוך כמה שניות.",
+    "אם בדיקה נכשלת, אפשר להריץ רק אותה עם npm test -- --grep \"שם הבדיקה\"."
+  ];
+  let timer;
+  function stream() {
+    clearInterval(timer);
+    const box = document.getElementById("stream");
+    box.replaceChildren();
+    let p = 0, w = 0, words = answer.map((s) => s.split(" "));
+    let el = document.createElement("p"); box.append(el);
+    timer = setInterval(() => {
+      if (w >= words[p].length) {
+        p++; w = 0;
+        if (p >= words.length) return clearInterval(timer);
+        el = document.createElement("p"); box.append(el);
+      }
+      el.textContent += (w ? " " : "") + words[p][w++];
+    }, 90);
+  }
+  document.getElementById("replay").onclick = stream;
+
+  document.getElementById("show").onclick = () => {
+    const box = document.getElementById("mine");
+    box.replaceChildren();
+    const text = document.getElementById("input").value.trim();
+    if (!text) return;
+    for (const block of text.split(/\n\s*\n/)) {
+      const lines = block.split("\n");
+      if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
+        const ul = document.createElement("ul");
+        for (const l of lines) { const li = document.createElement("li"); li.textContent = l.replace(/^\s*[-*•]\s+/, ""); ul.append(li); }
+        box.append(ul);
+      } else if (/^```/.test(block)) {
+        const pre = document.createElement("pre"), code = document.createElement("code");
+        code.textContent = block.replace(/^```\w*\n?|```$/g, ""); pre.append(code); box.append(pre);
+      } else {
+        const p = document.createElement("p"); p.textContent = block; box.append(p);
+      }
+    }
+  };
+
+  R.start();
+  stream();
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@ AI chat apps render right-to-left text as if it were English. Sentences start on
 
 RTL Everywhere is one small fix that works in the browser **and** in your editor.
 
+**[Try the live demo](https://omarbelguith.github.io/rtl-everywhere/)**: flip the fix on and off, or paste your own text.
+
 ![Before and after](docs/demo.gif)
 
 ## What it fixes

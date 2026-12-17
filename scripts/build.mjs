@@ -40,3 +40,11 @@ ${matches}
 // ==/UserScript==
 ${core}`);
 console.log(`built dist/ for v${version}`);
+
+// 3. live demo site (GitHub Pages)
+const site = path.join(dist, "site");
+cpSync(path.join(root, "demo"), site, { recursive: true });
+writeFileSync(path.join(site, "rtl-core.js"), core);
+cpSync(path.join(root, "extension/icons/icon128.png"), path.join(site, "icon128.png"));
+cpSync(path.join(root, "docs/preview.png"), path.join(site, "preview.png"));
+console.log("built dist/site (live demo)");
