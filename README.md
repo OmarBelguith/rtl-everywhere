@@ -66,6 +66,10 @@ npm run test:extension      # loads the built extension in Chrome and checks it 
 
 If an app still shows broken text, open an issue with a screenshot and the text. Every bug report becomes a new case in the corpus.
 
+## Privacy
+
+No data is collected or sent anywhere. See [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 MIT
