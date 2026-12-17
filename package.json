@@ -1,0 +1,43 @@
+{
+  "name": "rtl-everywhere",
+  "version": "0.1.0",
+  "description": "Fixes Arabic, Persian, Urdu and Hebrew text in AI chats: ChatGPT, Claude, Gemini and 12 more sites, plus the Claude Code and Codex panels in VS Code and Cursor.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "rtl-everywhere": "ide/patch.mjs"
+  },
+  "files": [
+    "src",
+    "ide",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/run.mjs && node tests/patch.test.mjs",
+    "screenshots": "node tests/run.mjs --screenshots",
+    "test:extension": "node scripts/build.mjs && node tests/extension.test.mjs"
+  },
+  "keywords": [
+    "rtl",
+    "arabic",
+    "persian",
+    "hebrew",
+    "urdu",
+    "bidi",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode"
+  ],
+  "repository": "github:OmarBelguith/rtl-everywhere",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

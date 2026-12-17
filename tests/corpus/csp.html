@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Same policy shape as the Claude Code VS Code webview: only nonce'd scripts and styles -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-test'; script-src 'nonce-test'">
+<title>CSP test</title>
+</head>
+<body>
+<p id="p">استخدم الأمر <code id="c">npm test</code> لتشغيل الاختبارات.</p>
+<ul id="ul"><li>الخطوة الأولى</li></ul>
+<script nonce="test" src="../../src/rtl-core.js"></script>
+</body>
+</html>

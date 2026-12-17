@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RTL Everywhere test corpus: a fake AI chat</title>
+<style>
+  body { font: 16px/1.6 system-ui, "Noto Sans Arabic", "Noto Sans Hebrew", sans-serif; max-width: 760px; margin: 24px auto; color: #1f2328; background: #fff; }
+  .msg { border: 1px solid #d0d7de; border-radius: 12px; padding: 12px 16px; margin: 14px 0; text-align: left; }
+  .user { background: #f6f8fa; }
+  .case { font: 12px monospace; color: #8c959f; margin-top: 18px; }
+  pre { background: #f6f8fa; padding: 10px; border-radius: 8px; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #d0d7de; padding: 4px 10px; }
+  textarea { width: 100%; height: 48px; font: inherit; }
+</style>
+</head>
+<body>
+<!-- Every element with data-expect is checked by tests/run.mjs:
+     data-expect="rtl" | "ltr"  computed CSS direction after the fix
+     data-untouched             the fix must not add a dir attribute -->
+
+<div class="case">01 Arabic paragraph with an English word in the middle</div>
+<div class="msg"><p data-expect="rtl">أفضل طريقة لتعلم البرمجة هي بناء مشاريع صغيرة باستخدام Python ثم مشاركتها.</p></div>
+
+<div class="case">02 Arabic sentence that STARTS with an English term (plain dir=auto gets this wrong)</div>
+<div class="msg"><p data-expect="rtl">React هي مكتبة جافاسكريبت لبناء واجهات المستخدم، وتستخدمها شركات كثيرة.</p></div>
+
+<div class="case">03 Persian with numbers and a percentage</div>
+<div class="msg"><p data-expect="rtl">در سال ۲۰۲۶ حدود ۴۰٪ از کاربران از دستیارهای هوش مصنوعی استفاده کردند.</p></div>
+
+<div class="case">04 Hebrew bullet list</div>
+<div class="msg"><ul data-expect="rtl"><li data-expect="rtl">להתקין את החבילה</li><li data-expect="rtl">להריץ את הבדיקות</li><li data-expect="rtl">לפרסם גרסה חדשה</li></ul></div>
+
+<div class="case">05 Arabic numbered list with English items inside</div>
+<div class="msg"><ol data-expect="rtl"><li data-expect="rtl">ثبّت Node.js من الموقع الرسمي</li><li data-expect="rtl">شغّل الأمر npm install</li><li>npm run build</li></ol></div>
+
+<div class="case">06 Code block inside an Arabic answer stays left-to-right</div>
+<div class="msg"><p data-expect="rtl">هذا مثال بسيط على دالة في بايثون:</p><pre data-expect="ltr"><code data-expect="ltr">def greet(name):
+    return f"مرحبا {name}"</code></pre><p data-expect="rtl">ثم استدعِ الدالة كما يلي.</p></div>
+
+<div class="case">07 Inline code inside an Arabic sentence</div>
+<div class="msg"><p data-expect="rtl">استخدم الأمر <code data-expect="ltr">git commit -m "fix"</code> لحفظ التغييرات في المستودع.</p></div>
+
+<div class="case">08 Table with Arabic headers</div>
+<div class="msg"><table data-expect="rtl"><tr><th data-expect="rtl">النموذج</th><th data-expect="rtl">السعر</th></tr><tr><td>GPT</td><td>3 $</td></tr><tr><td>Claude</td><td>4 $</td></tr></table></div>
+
+<div class="case">09 Plain English answer is never touched</div>
+<div class="msg"><p data-expect="ltr" data-untouched>Here is a summary of the three options, with pros and cons.</p><ul data-untouched><li data-untouched>Option one</li></ul></div>
+
+<div class="case">10 Arabic text in a bare div (many chat apps skip &lt;p&gt;)</div>
+<div class="msg user"><div data-expect="rtl">ممكن تشرحلي الفرق بين الذكاء الاصطناعي وتعلم الآلة؟</div></div>
+
+<div class="case">11 Arabic heading and quote</div>
+<div class="msg"><h3 data-expect="rtl">الخطوة الأولى: التحضير</h3><blockquote data-expect="rtl">"البساطة هي قمة التطور" — هكذا يقولون.</blockquote></div>
+
+<div class="case">12 Urdu</div>
+<div class="msg"><p data-expect="rtl">یہ ماڈل اردو میں بھی اچھے جوابات دیتا ہے۔</p></div>
+
+<div class="case">13 Arabizi is Latin script: stays left-to-right</div>
+<div class="msg"><p data-expect="ltr" data-untouched>3aslema, n7eb na3ref kifech nesta3mel el API?</p></div>
+
+<div class="case">14 English sentence quoting one Arabic word stays left-to-right</div>
+<div class="msg"><p data-expect="ltr">The Arabic word for book is كتاب and it is very common.</p></div>
+
+<div class="case">15 Numbers only: untouched</div>
+<div class="msg"><p data-untouched>2026-12-17 14:30</p></div>
+
+<div class="case">16 Streaming answer (text arrives in pieces)</div>
+<div class="msg"><p id="stream" data-expect="rtl"></p></div>
+
+<div class="case">17 Text box: Arabic typed in, then English typed in another</div>
+<textarea id="input-ar" data-expect="rtl" placeholder="Message"></textarea>
+<textarea id="input-en" data-expect="ltr" data-untouched placeholder="Message"></textarea>
+<div id="ce" contenteditable="true" data-expect="rtl" style="border:1px solid #d0d7de;padding:6px"></div>
+
+<div class="case">18 Mixed answer: Hebrew paragraph, then an English paragraph</div>
+<div class="msg"><p data-expect="rtl">התשובה הקצרה היא כן, אבל יש כמה סייגים.</p><p data-expect="ltr" data-untouched>Note: this applies to version 2 and later.</p></div>
+
+<script>
+  // Simulated streaming and typing run by the test (window.runDynamicCases).
+  window.runDynamicCases = async function () {
+    const parts = ["بالتأكيد! ", "إليك ", "الخطوات ", "بالترتيب ", "الصحيح."];
+    const p = document.getElementById("stream");
+    for (const part of parts) { p.append(document.createTextNode(part)); await new Promise(r => setTimeout(r, 30)); }
+    const ta = document.getElementById("input-ar");
+    ta.value = "مرحبا، عندي سؤال"; ta.dispatchEvent(new Event("input", { bubbles: true }));
+    const en = document.getElementById("input-en");
+    en.value = "Hello, I have a question"; en.dispatchEvent(new Event("input", { bubbles: true }));
+    const ce = document.getElementById("ce");
+    ce.textContent = "שלום, יש לי שאלה"; ce.dispatchEvent(new Event("input", { bubbles: true }));
+    await new Promise(r => setTimeout(r, 100));
+  };
+</script>
+</body>
+</html>
